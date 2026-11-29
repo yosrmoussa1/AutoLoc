@@ -68,7 +68,6 @@ public class VehiculeServiceImpl implements IVehiculeService {
         Vehicule existant = vehiculeRepository.findById(id)
                 .orElseThrow(() ->
                         new ResourceNotFoundException(ENTITY_NAME, id));
-
         existant.setImmatriculation(dto.getImmatriculation());
         existant.setMarque(dto.getMarque());
         existant.setModele(dto.getModele());
@@ -149,10 +148,33 @@ public class VehiculeServiceImpl implements IVehiculeService {
     @Override
     public VehiculeDTO findVehiculeByIdMaintenance(Long id) {
 
-        Vehicule vehicule = vehiculeRepository.findVehiculesByIdMaintenance(id);
+        Vehicule vehicule = vehiculeRepository.findVehiculesByIdMaintenanceJPQL(id);
 
         if (vehicule == null) {
             throw new ResourceNotFoundException(ENTITY_NAME, id);
+        }
+        return vehiculeMapper.toDto(vehicule);
+    }
+
+    // JPQL : véhicule par ID maintenance
+    @Override
+    public VehiculeDTO findVehiculesByIdMaintenanceJPQL(Long idMaintenance) {
+
+        Vehicule vehicule = vehiculeRepository.findVehiculesByIdMaintenanceJPQL(idMaintenance);
+
+        if (vehicule == null) {
+            throw new ResourceNotFoundException(ENTITY_NAME, idMaintenance);
+        }
+        return vehiculeMapper.toDto(vehicule);
+    }
+
+    //  SQL natif : véhicules par ID maintenance
+    @Override
+    public VehiculeDTO findVehiculesByIdMaintenanceSQL(Long idMaintenance) {
+
+        Vehicule vehicule = vehiculeRepository.findVehiculesByIdMaintenanceSQL(idMaintenance);
+        if (vehicule == null) {
+            throw new ResourceNotFoundException(ENTITY_NAME, idMaintenance);
         }
         return vehiculeMapper.toDto(vehicule);
     }

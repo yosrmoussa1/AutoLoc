@@ -15,4 +15,5 @@ public interface IMaintenanceService {
     MaintenanceDTO affecterMaintenanceAVehicule(Long idMaintenance, Long idVehicule);
     List<MaintenanceDTO> findByIdVehicule(Long id);
     void deleteById(Long id);
+    List<MaintenanceDTO> findMaintenancesByIdVehiculeJPQL(Long idVehicule);
 }

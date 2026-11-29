@@ -181,7 +181,7 @@ public class VehiculeRestController {
 
         return ResponseEntity.ok(vehiculeService.findReservationVehiculeByIdContrat(id));
     }
-
+/*
     // Trouver un véhicule à partir de l'ID d'une maintenance
     @GetMapping("/maintenance/{id}")
     @Operation(
@@ -193,4 +193,35 @@ public class VehiculeRestController {
 
         return ResponseEntity.ok(vehiculeService.findVehiculeByIdMaintenance(id));
     }
+    */
+
+// recherche d'une vehicule par id_maintenance en utilisant JPQL
+    @GetMapping("/maintenance/jpql/{idMaintenance}")
+    @Operation(
+            summary = "Véhicule par ID maintenance avec JPQL",
+            description = "Retourne le véhicule associé à une maintenance en utilisant une requête JPQL."
+    )
+    @ApiResponse(responseCode = "200", description = "Véhicule trouvé avec succès")
+    public ResponseEntity <VehiculeDTO> findVehiculesByIdMaintenanceJPQL(@PathVariable Long idMaintenance) {
+
+        return ResponseEntity.ok(
+                vehiculeService
+                        .findVehiculesByIdMaintenanceJPQL(idMaintenance)
+        );
+    }
+
+    // recherche d'une vehicule par id_maintenance en utilisant SQL natif
+    @GetMapping("/maintenance/sql/{idMaintenance}")
+    @Operation(
+            summary = "Véhicule par ID maintenance avec SQL",
+            description = "Retourne le véhicule associé à une maintenance en utilisant une requête SQL native."
+    )
+    @ApiResponse(responseCode = "200", description = " Véhicule trouvé avec succès")
+    public ResponseEntity<VehiculeDTO> findVehiculesByIdMaintenanceSQL(
+            @PathVariable Long idMaintenance) {
+
+        return ResponseEntity.ok(vehiculeService.findVehiculesByIdMaintenanceSQL(idMaintenance));
+    }
+
+
 }

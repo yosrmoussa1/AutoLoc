@@ -11,6 +11,9 @@ public interface IVehiculeRepository
 
     Vehicule findByReservationsContratIdContrat(Long idContrat);
 
+    @Query(value="SELECT * from vehicule v join maintenance m on (v.id_vehicule=m.vehicule_id_vehicule) where m.id_maintenance= :idMaintenance", nativeQuery = true)
+    Vehicule findVehiculesByIdMaintenanceSQL(@Param("idMaintenance") Long idMaintenance);
+
     @Query("SELECT m.vehicule FROM Maintenance m WHERE m.idMaintenance = :idMaintenance")
-    Vehicule findVehiculesByIdMaintenance(@Param("idMaintenance") Long idMaintenance);
+    Vehicule findVehiculesByIdMaintenanceJPQL(@Param("idMaintenance") Long idMaintenance);
 }

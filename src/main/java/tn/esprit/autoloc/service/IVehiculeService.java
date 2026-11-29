@@ -22,4 +22,7 @@ public interface IVehiculeService {
 
     VehiculeDTO findReservationVehiculeByIdContrat(Long id);
     VehiculeDTO findVehiculeByIdMaintenance(Long id);
+
+    VehiculeDTO findVehiculesByIdMaintenanceJPQL(Long idMaintenance);
+    VehiculeDTO findVehiculesByIdMaintenanceSQL(Long idMaintenance);
 }
